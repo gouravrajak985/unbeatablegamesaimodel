@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #1a1a1a;
+  --foreground: #ffffff;
+  --mc-green: #5cb85c;
+  --mc-dark-green: #3d8b3d;
+  --mc-brown: #8b6914;
+  --mc-dark-brown: #5c4a0f;
+  --mc-stone: #7f7f7f;
+  --mc-dark-stone: #4a4a4a;
+  --mc-dirt: #866043;
+  --mc-grass: #7cbd6b;
+  --mc-gold: #fcdb03;
+  --mc-diamond: #4aedd9;
+  --mc-redstone: #ff0000;
+  --mc-obsidian: #1a1a2e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--mc-obsidian);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 32px,
+      rgba(0,0,0,0.1) 32px,
+      rgba(0,0,0,0.1) 64px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 32px,
+      rgba(0,0,0,0.1) 32px,
+      rgba(0,0,0,0.1) 64px
+    );
+  color: var(--foreground);
+  font-family: 'VT323', monospace;
+  min-height: 100vh;
+  image-rendering: pixelated;
+}
+
+.font-minecraft {
+  font-family: 'Press Start 2P', cursive;
+}
+
+.font-minecraft-alt {
+  font-family: 'VT323', monospace;
+}
+
+@keyframes float-block {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--mc-green), inset 0 0 5px rgba(92, 184, 92, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--mc-green), inset 0 0 10px rgba(92, 184, 92, 0.5);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-float-block {
+  animation: float-block 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.mc-card {
+  background: linear-gradient(180deg, #4a4a4a 0%, #3a3a3a 50%, #2a2a2a 100%);
+  border: 4px solid #1a1a1a;
+  box-shadow:
+    inset 2px 2px 0 #6a6a6a,
+    inset -2px -2px 0 #2a2a2a,
+    4px 4px 0 #000;
+  image-rendering: pixelated;
+}
+
+.mc-card-dirt {
+  background: linear-gradient(180deg, #866043 0%, #6d4c35 50%, #553a28 100%);
+  border: 4px solid #3d2817;
+  box-shadow:
+    inset 2px 2px 0 #a07050,
+    inset -2px -2px 0 #4a3020,
+    4px 4px 0 #000;
+}
+
+.mc-card-grass {
+  background: linear-gradient(180deg, #7cbd6b 0%, #5a9a4a 20%, #866043 30%, #6d4c35 100%);
+  border: 4px solid #3d2817;
+  box-shadow:
+    inset 2px 2px 0 #90dd80,
+    inset -2px -2px 0 #4a3020,
+    4px 4px 0 #000;
+}
+
+.mc-btn {
+  background: linear-gradient(180deg, #7f7f7f 0%, #5f5f5f 50%, #3f3f3f 100%);
+  border: 4px solid #1a1a1a;
+  box-shadow:
+    inset 2px 2px 0 #afafaf,
+    inset -2px -2px 0 #2f2f2f,
+    2px 2px 0 #000;
+  font-family: 'VT323', monospace;
+  font-size: 1.25rem;
+  padding: 12px 24px;
+  text-shadow: 2px 2px 0 #000;
+  transition: all 0.1s;
+  cursor: pointer;
+  color: #fff;
+}
+
+.mc-btn:hover {
+  background: linear-gradient(180deg, #9f9f9f 0%, #7f7f7f 50%, #5f5f5f 100%);
+  transform: translateY(-2px);
+}
+
+.mc-btn:active {
+  background: linear-gradient(180deg, #5f5f5f 0%, #4f4f4f 50%, #3f3f3f 100%);
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 #6f6f6f,
+    inset -2px -2px 0 #2f2f2f;
+}
+
+.mc-btn-green {
+  background: linear-gradient(180deg, #5cb85c 0%, #4a9a4a 50%, #3a7a3a 100%);
+  border: 4px solid #1a3a1a;
+  box-shadow:
+    inset 2px 2px 0 #7cd87c,
+    inset -2px -2px 0 #2a5a2a,
+    2px 2px 0 #000;
+}
+
+.mc-btn-green:hover {
+  background: linear-gradient(180deg, #7cd87c 0%, #5cb85c 50%, #4a9a4a 100%);
+}
+
+.mc-btn-gold {
+  background: linear-gradient(180deg, #fcdb03 0%, #d4b800 50%, #a89000 100%);
+  border: 4px solid #5c4a00;
+  box-shadow:
+    inset 2px 2px 0 #ffff60,
+    inset -2px -2px 0 #8a7000,
+    2px 2px 0 #000;
+  color: #3a2a00;
+}
+
+.mc-btn-gold:hover {
+  background: linear-gradient(180deg, #ffff40 0%, #fcdb03 50%, #d4b800 100%);
+}
+
+.mc-text-shadow {
+  text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}
+
+.mc-title {
+  font-family: 'Press Start 2P', cursive;
+  text-shadow: 4px 4px 0 #000, -2px -2px 0 #3a3a3a;
+  letter-spacing: 2px;
+}
+
+.mc-border {
+  border: 4px solid #1a1a1a;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.pixel-corners {
+  clip-path: polygon(
+    0 4px, 4px 4px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+}
+
+.mc-input {
+  background: #000;
+  border: 4px solid #7f7f7f;
+  box-shadow: inset 2px 2px 0 #3f3f3f;
+  font-family: 'VT323', monospace;
+  color: #fff;
+}
+
+.mc-input:focus {
+  border-color: #5cb85c;
+  outline: none;
+}
+
+.gradient-text-mc {
+  background: linear-gradient(90deg, #5cb85c, #7cbd6b, #fcdb03);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hotbar-slot {
+  background: linear-gradient(180deg, #8b8b8b 0%, #6b6b6b 100%);
+  border: 4px solid #373737;
+  box-shadow:
+    inset 2px 2px 0 #ababab,
+    inset -2px -2px 0 #4b4b4b;
+}
+
+.hotbar-slot-selected {
+  border-color: #fff;
+  box-shadow:
+    inset 2px 2px 0 #ababab,
+    inset -2px -2px 0 #4b4b4b,
+    0 0 0 2px #fff;
+}

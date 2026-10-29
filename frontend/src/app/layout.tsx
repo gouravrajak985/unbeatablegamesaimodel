@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Minecraft AI Games",
-  description: "Play Tic-Tac-Toe and Chess against unbeatable AI - Minecraft Edition",
+  title: "NeuralPlay: Intelligent Gaming with AI",
+  description: "Play Tic-Tac-Toe and Chess against unbeatable AI powered by Neural Networks & Stockfish",
 };
 
 function Navigation() {
@@ -25,7 +25,7 @@ function Navigation() {
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-3">
             <div className="w-10 h-10 bg-[#7cbd6b] border-4 border-[#3d5a2d] shadow-[inset_2px_2px_0_#9ddd8b,inset_-2px_-2px_0_#4a7a3a]"></div>
-            <span className="font-minecraft text-sm text-[#5cb85c] mc-text-shadow">AI GAMES</span>
+            <span className="font-minecraft text-sm text-[#5cb85c] mc-text-shadow">NEURALPLAY</span>
           </Link>
           <div className="flex items-center gap-2">
             <Link

@@ -152,10 +152,12 @@ export default function TicTacToePage() {
       <div className="min-h-screen flex flex-col items-center justify-center px-4">
         <div className="text-center mb-12">
           <h1 className="mc-title text-2xl md:text-4xl mb-4 text-white">
-            TIC-TAC-TOE
+            NEURALPLAY
+            <br />
+            <span className="text-[#5cb85c]">TIC-TAC-TOE</span>
           </h1>
           <p className="text-xl text-gray-300 font-minecraft-alt">
-            Play against the unbeatable AI
+            Play against the unbeatable Minimax AI
           </p>
         </div>
 

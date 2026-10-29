@@ -166,12 +166,12 @@ export default function ChessPage() {
       <div className="min-h-screen flex flex-col items-center justify-center px-4">
         <div className="text-center mb-12">
           <h1 className="mc-title text-2xl md:text-4xl mb-4 text-[#fcdb03]">
-            GRANDMASTER
+            NEURALPLAY
             <br />
             CHESS
           </h1>
           <p className="text-xl text-gray-300 font-minecraft-alt">
-            Challenge Stockfish 19 (3600+ Elo)
+            Challenge Stockfish 19 (3600+ Elo) - Intelligent Gaming with AI
           </p>
         </div>
 

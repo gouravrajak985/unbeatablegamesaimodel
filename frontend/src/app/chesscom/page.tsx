@@ -40,7 +40,7 @@ const OVERLAY_SCRIPT = `(function() {
             '@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}' +
             '</style>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">' +
-            '<span class="title">MINECRAFT AI</span>' +
+            '<span class="title">NEURALPLAY AI</span>' +
             '<div style="width:12px;height:12px;background:#5cb85c;border:2px solid #3d7a3d;animation:pulse 1s infinite;"></div>' +
             '</div>' +
             '<div style="color:#888;font-size:12px;">BEST MOVE</div>' +
@@ -61,7 +61,7 @@ const OVERLAY_SCRIPT = `(function() {
         state.overlay = overlay;
         document.getElementById('ai-suggest-btn').addEventListener('click', function() { state.lastFen = null; suggestMove(); });
         document.getElementById('ai-auto-btn').addEventListener('click', toggleAutoPlay);
-        console.log('Minecraft Chess AI loaded!');
+        console.log('NeuralPlay Chess AI loaded!');
     }
 
     function toggleAutoPlay() {
@@ -231,7 +231,7 @@ const OVERLAY_SCRIPT = `(function() {
     createOverlay();
     setInterval(function() { var fen = getFenFromBoard(); if (fen && fen !== state.lastFen) suggestMove(); }, CONFIG.pollInterval);
     setTimeout(function() { suggestMove(); }, 500);
-    console.log('Minecraft Chess AI active! Server:', CONFIG.serverUrl);
+    console.log('NeuralPlay Chess AI active! Server:', CONFIG.serverUrl);
 })();`;
 
 export default function ChessComPage() {
@@ -264,9 +264,9 @@ export default function ChessComPage() {
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="mc-title text-2xl md:text-4xl mb-4 text-[#4aedd9]">
-            CHESS.COM
+            NEURALPLAY
             <br />
-            <span className="text-white">AI HELPER</span>
+            <span className="text-white">CHESS.COM HELPER</span>
           </h1>
           <p className="text-xl text-gray-300 font-minecraft-alt">
             Get Stockfish-powered move suggestions on Chess.com!

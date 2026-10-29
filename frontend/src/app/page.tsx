@@ -10,14 +10,14 @@ export default function Home() {
           <div className="w-16 h-16 bg-[#7f7f7f] border-4 border-[#4a4a4a] shadow-[inset_4px_4px_0_#afafaf,inset_-4px_-4px_0_#5a5a5a,4px_4px_0_#000] animate-float-block" style={{ animationDelay: "1s" }}></div>
         </div>
         <h1 className="mc-title text-3xl md:text-5xl mb-6 text-white">
-          MINECRAFT
+          NEURALPLAY
           <br />
-          <span className="text-[#5cb85c]">AI GAMES</span>
+          <span className="text-[#5cb85c]">INTELLIGENT GAMING WITH AI</span>
         </h1>
         <p className="text-xl text-gray-300 max-w-2xl mx-auto font-minecraft-alt">
           Challenge unbeatable AI opponents in classic games!
           <br />
-          Powered by Minimax & Stockfish 19
+          Powered by Neural Networks, Minimax & Stockfish 19
         </p>
       </div>
 

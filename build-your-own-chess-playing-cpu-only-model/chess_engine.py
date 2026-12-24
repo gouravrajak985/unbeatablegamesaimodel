@@ -15,6 +15,7 @@ import chess.engine
 import numpy as np
 import os
 import shutil
+import threading
 from typing import Optional, Tuple, List, Dict
 import time
 
@@ -54,6 +55,11 @@ class ChessEngine:
         self.stockfish_depth = stockfish_depth
         self.stockfish_engine: Optional[chess.engine.SimpleEngine] = None
         self.onnx_session: Optional[ort.InferenceSession] = None
+
+        # One Stockfish process is shared by all Flask threads, and it can only
+        # handle one search at a time.
+        self._stockfish_lock = threading.RLock()
+        self._stockfish_path: Optional[str] = None
 
         self._init_stockfish(stockfish_path)
 
@@ -97,10 +103,36 @@ class ChessEngine:
                 "Threads": min(os.cpu_count() or 2, 4),
                 "Hash": 128
             })
+            self._stockfish_path = stockfish_path
             print(f"Stockfish initialized: {stockfish_path}")
         except Exception as e:
             print(f"Failed to initialize Stockfish: {e}")
+            self._stop_stockfish()
+
+    def _stop_stockfish(self):
+        """Stop the Stockfish process, if there is one."""
+        if self.stockfish_engine is not None:
+            try:
+                self.stockfish_engine.close()
+            except Exception:
+                pass
             self.stockfish_engine = None
+
+    def _analyse(self, board: chess.Board, limit: chess.engine.Limit, **kwargs):
+        """Run one search at a time, restarting Stockfish once if it fails."""
+        with self._stockfish_lock:
+            for attempt in range(2):
+                if self.stockfish_engine is None:
+                    self._init_stockfish(self._stockfish_path)
+                if self.stockfish_engine is None:
+                    raise RuntimeError("Stockfish could not be restarted")
+                try:
+                    return self.stockfish_engine.analyse(board, limit, **kwargs)
+                except Exception as e:
+                    print(f"Stockfish failed, restarting it: {e!r}")
+                    self._stop_stockfish()
+                    if attempt == 1:
+                        raise
 
     def _init_onnx(self, model_path: str):
         """Initialize ONNX model for fallback evaluation."""
@@ -124,7 +156,7 @@ class ChessEngine:
         Returns:
             Tuple of (best_move, evaluation, time_taken)
         """
-        if self.stockfish_engine is None:
+        if self._stockfish_path is None:
             return None, 0.0, 0.0
 
         start_time = time.time()
@@ -135,7 +167,7 @@ class ChessEngine:
             else:
                 limit = chess.engine.Limit(time=self.stockfish_time)
 
-            result = self.stockfish_engine.analyse(board, limit)
+            result = self._analyse(board, limit)
 
             score = result["score"].white()
             if score.is_mate():
@@ -201,7 +233,7 @@ class ChessEngine:
             tensor = self.board_to_tensor(board)
 
             outputs = self.onnx_session.run(None, {"board": tensor})
-            value = outputs[0][0][0]
+            value = float(outputs[0][0][0])  # NumPy floats are not JSON serializable
             policy = outputs[1][0]
 
             legal_moves = list(board.legal_moves)
@@ -301,7 +333,7 @@ class ChessEngine:
 
     def get_top_moves(self, board: chess.Board, num_moves: int = 3) -> List[Dict]:
         """Get the top N moves for analysis."""
-        if self.stockfish_engine is None or board.is_game_over():
+        if self._stockfish_path is None or board.is_game_over():
             return []
 
         try:
@@ -310,7 +342,7 @@ class ChessEngine:
             else:
                 limit = chess.engine.Limit(time=self.stockfish_time * 2)
 
-            result = self.stockfish_engine.analyse(
+            result = self._analyse(
                 board, limit,
                 multipv=min(num_moves, len(list(board.legal_moves)))
             )

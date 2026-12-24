@@ -22,6 +22,7 @@ from flask import Flask, request, jsonify, render_template_string
 from flask_cors import CORS
 import chess
 import os
+import threading
 import time
 
 from chess_engine import ChessEngine
@@ -31,17 +32,19 @@ app = Flask(__name__)
 CORS(app)
 
 engine: ChessEngine = None
+engine_lock = threading.Lock()
 
 
 def get_engine() -> ChessEngine:
     """Get or create the chess engine singleton."""
     global engine
-    if engine is None:
-        model_path = os.path.join(os.path.dirname(__file__), "model", "chess_model.onnx")
-        engine = ChessEngine(
-            onnx_model_path=model_path if os.path.exists(model_path) else None,
-            stockfish_time=0.05
-        )
+    with engine_lock:
+        if engine is None:
+            model_path = os.path.join(os.path.dirname(__file__), "model", "chess_model.onnx")
+            engine = ChessEngine(
+                onnx_model_path=model_path if os.path.exists(model_path) else None,
+                stockfish_time=0.05
+            )
     return engine
 
 
